@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: yourstyle-db
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app_test
+    ports:
+      - "5433:5432"
+
+  backend:
+    build:
+      context: ./yourstyle-backend
+    container_name: yourstyle-backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: app
+      DB_PASSWORD: app
+      DB_NAME: app_test
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
